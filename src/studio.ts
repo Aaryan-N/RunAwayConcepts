@@ -4,6 +4,8 @@
 export const socials = [
   { label: 'Discord', href: 'https://discord.gg/2ydNd8qgEp' },
   { label: 'YouTube', href: 'https://www.youtube.com/@RunAwayConcepts' },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@run_away_concepts' },
+  { label: 'Instagram', href: 'https://www.instagram.com/runaway.concepts/' },
   { label: 'Roblox community', href: 'https://www.roblox.com/communities/1020614856/Run-Away-Concepts' },
 ]
 
