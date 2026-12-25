@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { createPortal } from 'react-dom'
 
 import { cn } from '@/lib/utils'
 
@@ -69,181 +68,12 @@ const RIPPLE_WIDTH = 30
 const RIPPLE_PUSH = 5.8
 const RIPPLE_LIFE = 400
 
-const BURST_PRESSES = 7
-const BURST_GAP = 500
-
-const BURST_MAX = 2600
-
-type BurstDot = {
-  x: number
-  y: number
-  r: number
-  color: string
-  vx: number
-  vy: number
-  spin: number
-}
-
-const BURST_SPEED = 800
-
-const BURST_GRAVITY = 850
-
-const BURST_DRAG = 0.72
-const BURST_BOUNCE = 0.34
-const BURST_FRICTION = 0.82
-const BURST_REST = 90
-
-const SOLID = '[data-halftone-solid]'
-
-function scatter(
-  lat: {
-    x: Float32Array
-    y: Float32Array
-    width: number
-    height: number
-    now: { r: Float32Array; rgb: Float32Array; alpha: Float32Array }
-  },
-  rect: DOMRect,
-  from: { clientX: number; clientY: number },
-): BurstDot[] {
-
-  const scale = rect.width / lat.width
-  const dots: BurstDot[] = []
-
-  const stride = Math.max(1, Math.ceil(lat.x.length / (BURST_MAX * 2)))
-
-  for (let i = 0; i < lat.x.length; i += stride) {
-
-    const alpha = lat.now.alpha[i]!
-    if (lat.now.r[i]! <= 0.06 || alpha <= 0.004) continue
-    const r = lat.now.r[i]! * scale
-
-    const x = rect.left + lat.x[i]! * scale
-    const y = rect.top + lat.y[i]! * scale
-
-    const dx = x - from.clientX
-    const dy = y - from.clientY
-    const reach = Math.max(40, Math.hypot(rect.width, rect.height) / 2)
-
-    const near = Math.max(0.55, 1 - Math.hypot(dx, dy) / reach)
-    const angle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 2
-    const speed = BURST_SPEED * near * (0.35 + Math.random() * 1.1)
-
-    dots.push({
-      x,
-      y,
-      r,
-      color: `rgb(${String(Math.round(lat.now.rgb[i * 3]!))} ${String(
-        Math.round(lat.now.rgb[i * 3 + 1]!),
-      )} ${String(Math.round(lat.now.rgb[i * 3 + 2]!))} / ${alpha.toFixed(2)})`,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 200 * near,
-      spin: 0,
-    })
-  }
-
-  return dots
-}
-
-function BurstLayer({ dots, onDone }: { dots: BurstDot[]; onDone: () => void }) {
-  const canvas = useRef<HTMLCanvasElement>(null)
-  const done = useRef(onDone)
-  done.current = onDone
-
-  useEffect(() => {
-    const surface = canvas.current
-    const ctx = surface?.getContext('2d')
-    if (!surface || !ctx) return
-
-    const ss = Math.min(2, window.devicePixelRatio || 1)
-    const size = () => {
-      surface.width = Math.round(window.innerWidth * ss)
-      surface.height = Math.round(window.innerHeight * ss)
-    }
-    size()
-
-    const flying = dots.map((dot) => ({ ...dot, life: 1 }))
-    const solids = [...document.querySelectorAll(SOLID)].map((element) =>
-      element.getBoundingClientRect(),
-    )
-    let raf = 0
-    let last = 0
-    let gone = false
-
-    const frame = (now: number) => {
-      if (gone) return
-      const dt = Math.min(64, last ? now - last : 16) / 1000
-      last = now
-      ctx.setTransform(ss, 0, 0, ss, 0, 0)
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
-
-      let alive = 0
-      for (const dot of flying) {
-        dot.vy += BURST_GRAVITY * dt
-
-        const drag = Math.pow(BURST_DRAG, dt)
-        dot.vx *= drag
-        dot.vy *= drag
-        dot.x += dot.vx * dt
-        dot.y += dot.vy * dt
-
-        for (const box of solids) {
-          if (dot.x < box.left - dot.r || dot.x > box.right + dot.r) continue
-          if (dot.vy <= 0 || dot.y < box.top || dot.y > box.bottom) continue
-          dot.y = box.top
-          dot.vy = -dot.vy * BURST_BOUNCE
-          dot.vx *= BURST_FRICTION
-
-          if (Math.abs(dot.vy) < BURST_REST) dot.vy = 0
-          dot.vx += (dot.x < (box.left + box.right) / 2 ? -1 : 1) * 40
-        }
-        dot.life = Math.max(0, dot.life - dt * 0.26)
-        if (dot.life <= 0) continue
-        const onScreen =
-          dot.x > -40 && dot.x < window.innerWidth + 40 && dot.y < window.innerHeight + 40
-        if (!onScreen) continue
-        alive += 1
-        ctx.globalAlpha = dot.life
-        ctx.beginPath()
-        ctx.arc(dot.x, dot.y, dot.r * (0.4 + dot.life * 0.6), 0, Math.PI * 2)
-        ctx.fillStyle = dot.color
-        ctx.fill()
-      }
-      ctx.globalAlpha = 1
-
-      if (alive === 0) {
-        done.current()
-        return
-      }
-      raf = requestAnimationFrame(frame)
-    }
-
-    raf = requestAnimationFrame(frame)
-    window.addEventListener('resize', size)
-    return () => {
-      gone = true
-      cancelAnimationFrame(raf)
-      window.removeEventListener('resize', size)
-    }
-  }, [dots])
-
-  return (
-    <canvas
-      ref={canvas}
-      aria-hidden
-      data-slot="halftone-burst"
-      className="pointer-events-none fixed inset-0 z-50 block size-full"
-    />
-  )
-}
-
 export function HalftoneDots({
   src,
   backdrop,
   gradient,
   accent = '#2563eb',
   displace = false,
-  onBurst,
   className,
   style,
 }: {
@@ -252,7 +82,6 @@ export function HalftoneDots({
   gradient?: [string, string]
   accent?: string
   displace?: boolean
-  onBurst?: (presses: readonly number[]) => void
   className?: string
   style?: CSSProperties
 }) {
@@ -287,21 +116,7 @@ export function HalftoneDots({
   })
   const ripples = useRef<Array<{ x: number; y: number; at: number }>>([])
   const ink = useRef<{ text: string[]; key: Int32Array }>({ text: [], key: new Int32Array(0) })
-  const [burst, setBurst] = useState<BurstDot[] | null>(null)
-
-  const exploded = useRef(false)
-  const presses = useRef<number[]>([])
-
   const gradientKey = gradient ? gradient.join('|') : ''
-
-  const announce = useRef(onBurst)
-  announce.current = onBurst
-  const told = useRef(false)
-  useEffect(() => {
-    if (!burst || told.current) return
-    told.current = true
-    announce.current?.([...presses.current])
-  }, [burst])
 
   useEffect(() => {
     const frame_ = box.current
@@ -667,12 +482,6 @@ export function HalftoneDots({
       const ctx = surface.getContext('2d')
       const lat = lattice.current
       if (!ctx || !lat || gone) return
-      if (exploded.current) {
-        ctx.clearRect(0, 0, lat.width, lat.height)
-        running = false
-        last = 0
-        return
-      }
       const dt = last ? Math.min(64, now - last) : 16
       last = now
 
@@ -831,22 +640,6 @@ export function HalftoneDots({
       const lat = lattice.current
       if (!lat) return
 
-      if (!still && !exploded.current) {
-        const at = performance.now()
-        const previous = presses.current.at(-1) ?? 0
-        presses.current = at - previous < BURST_GAP ? [...presses.current, at] : [at]
-        if (presses.current.length >= BURST_PRESSES) {
-          const dots = scatter(lat, surface.getBoundingClientRect(), event)
-
-          if (dots.length > 0) {
-            exploded.current = true
-            setBurst(dots)
-            ensureLoop()
-            return
-          }
-        }
-      }
-
       if (still) return
       const rect = surface.getBoundingClientRect()
       ripples.current.push({
@@ -954,9 +747,6 @@ export function HalftoneDots({
         }}
       />
 
-      {burst
-        ? createPortal(<BurstLayer dots={burst} onDone={() => setBurst(null)} />, document.body)
-        : null}
     </div>
   )
 }
