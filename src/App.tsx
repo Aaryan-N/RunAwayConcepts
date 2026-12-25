@@ -138,7 +138,7 @@ export function App() {
 
         <section className="contact" id="contact">
           <h2>Get in touch</h2>
-          <p>Our Roblox community is the best place to reach us. Bug reports, questions and bad ideas are all welcome.</p>
+          <p>Come and talk to us on Discord. Bug reports, questions and bad ideas are all welcome.</p>
           <div className="socials">
             {socials.map((s) => <LinkButton key={s.href} href={s.href}>{s.label}</LinkButton>)}
           </div>

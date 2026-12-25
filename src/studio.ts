@@ -1,9 +1,11 @@
 // Everything on the site that changes: links, games and socials.
 
-export const community = 'https://www.roblox.com/communities/1020614856/Run-Away-Concepts'
-
 // Add each new social here. It shows up in the contact section and the footer.
-export const socials = [{ label: 'Roblox community', href: community }]
+export const socials = [
+  { label: 'Discord', href: 'https://discord.gg/2ydNd8qgEp' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@RunAwayConcepts' },
+  { label: 'Roblox community', href: 'https://www.roblox.com/communities/1020614856/Run-Away-Concepts' },
+]
 
 export const fizzRunners = 'https://www.roblox.com/games/140555898846536'
 
