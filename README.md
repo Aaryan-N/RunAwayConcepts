@@ -1,11 +1,11 @@
 # Run Away Concepts website
 
-The studio site: https://aaryan-n.github.io/RunAwayConcepts/
+The studio site: https://runawayconcepts.netlify.app/
 
 - **Change it:** links, socials and the games board are in `src/studio.ts`. The page itself is `src/App.tsx`, and the styles are in `src/index.css`.
 - **Run it:** `npm install`, then `npm run dev`.
-- **Publish it:** push to `main`. GitHub Actions builds the site and puts it on GitHub Pages.
-- **Moving to a domain:** set `base` to `/` in `vite.config.ts` and update the `og:` addresses in `index.html`.
+- **Publish it:** push to `main`. Netlify builds the site and puts it live.
+- **Moving to a domain:** add it in Netlify under Domain management, then update the `og:` addresses in `index.html`.
 
 ## Where the components come from
 

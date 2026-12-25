@@ -1,4 +1,3 @@
-# Netlify serves the site from the root. GitHub Pages uses the base in vite.config.ts.
 [build]
-  command = "npm run build -- --base=/"
+  command = "npm run build"
   publish = "dist"
