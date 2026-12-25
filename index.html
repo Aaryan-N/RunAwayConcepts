@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Away Concepts</title>
+<meta name="description" content="Run Away Concepts is the game studio behind Fizz Runners, a co-op driving game on Roblox.">
+<meta name="theme-color" content="#ee0000">
+<meta property="og:title" content="Run Away Concepts">
+<meta property="og:description" content="The game studio behind Fizz Runners, a co-op driving game on Roblox.">
+<meta property="og:type" content="website">
+<!-- Once the domain is known, make this a full https:// address. Most apps ignore relative ones. -->
+<meta property="og:image" content="https://aaryan-n.github.io/RunAwayConcepts/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="brand" href="#top">
+    <svg viewBox="339 302 541 433" aria-hidden="true"><use href="#mark"/></svg>
+    Run Away Concepts
+  </a>
+  <nav aria-label="Main">
+    <a href="#fizz-runners">Fizz Runners</a>
+    <a href="#garage" class="extra">Garage</a>
+    <a href="#studio">Studio</a>
+    <a href="#follow">Follow</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div>
+      <h1>We make games.</h1>
+      <p>Some are good ideas. Some get out of hand.</p>
+      <a class="button" href="https://www.roblox.com/games/140555898846536">Play Fizz Runners on Roblox</a>
+    </div>
+    <!-- The lane markings carry on past the logo and off the bottom of the section. -->
+    <div class="road">
+    <svg viewBox="339 302 541 888" aria-hidden="true">
+      <g id="mark"><path d="M444 302H748C822 302 878 362 878 435C878 500 830 555 767 564L880 735H732L628 505L500 735H339L518 489H688Q706 489 716 473L745 424Q747 418 742 418H548Z"/><path id="lane" d="M628 505L617 560H635ZM613 577H637L643 627H603ZM597 652H647L658 735H579ZM570 775H663L681 910H542ZM529 970H688L717 1190H482Z"/></g>
+    </svg>
+    <img id="van" src="img/CrewVan-rear.webp" alt="">
+    </div>
+  </section>
+
+  <section class="game" id="fizz-runners">
+    <img class="wide" src="img/chase.webp" width="1920" height="1080" alt="A white van speeds down a desert highway at sunset with a dark truck chasing close behind.">
+    <div class="split">
+      <div>
+        <h2>Fizz Runners</h2>
+        <p>Load up a vehicle with up to three friends and haul cargo down a road that gets worse the further you go. One of you drives. Everyone else keeps the chasers off.</p>
+        <p>Pull into a safehouse to refuel, repair and upgrade, then cash out or keep driving for a bigger payout. Fizz raises your earnings, but drink too much and good luck holding the wheel.</p>
+        <a class="button" href="https://www.roblox.com/games/140555898846536">Play on Roblox</a>
+      </div>
+      <dl>
+        <div><dt>Players</dt><dd>1 to 4 in a crew</dd></div>
+        <div><dt>Play on</dt><dd>PC, phone and tablet</dd></div>
+        <div><dt>Regions</dt><dd>Desert, forest, mountains, farmland, industrial and swamp</dd></div>
+        <div><dt>Status</dt><dd>In alpha, so expect bugs</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="risk" id="risk">
+    <div>
+      <h2>Cash out or keep driving?</h2>
+      <p>Say your crew is hauling $1,000. Every safehouse you reach makes it worth more. Lose the vehicle on the way to the next one and you keep 20%.</p>
+    </div>
+    <div class="payout">
+      <p><output id="cash" for="stop">$1,450</output> if you cash out</p>
+      <p><output id="crash" for="stop">$290</output> if you wreck</p>
+    </div>
+    <div class="chart">
+      <svg viewBox="0 0 1000 340" aria-hidden="true">
+        <path id="kept"/>
+        <path id="route"/><path id="route-lane"/>
+        <image id="marker" href="img/CrewVan.webp" width="130" height="90"/>
+      </svg>
+      <label for="stop">Drag to safehouse <b id="stop-number">5</b>, about <b id="stop-km">28</b> km in</label>
+      <input id="stop" type="range" min="1" max="20" value="5">
+      <small>Figures from the current alpha, before Fizz bonuses.</small>
+    </div>
+  </section>
+
+  <section class="garage" id="garage">
+    <h2>Pick a ride</h2>
+    <fieldset>
+      <legend class="hidden">Vehicle</legend>
+    </fieldset>
+    <div class="bay"><img id="ride" src="img/CrewVan.webp" alt="Cargo van"></div>
+    <div class="spec" aria-live="polite">
+      <h3 id="ride-name">Cargo van</h3>
+      <p id="ride-note">The free hauler, with the biggest hold in the game.</p>
+      <dl id="ride-stats"></dl>
+    </div>
+  </section>
+
+  <section class="shots" aria-label="Screenshots">
+    <a href="img/safehouse.webp"><img src="img/safehouse.webp" width="1920" height="1080" loading="lazy" alt="The van's headlights light the road towards a safehouse at dusk."></a>
+    <a href="img/desert.webp"><img src="img/desert.webp" width="1920" height="1080" loading="lazy" alt="A dark truck rams the side of the van on a desert road."></a>
+    <a href="img/forest.webp"><img src="img/forest.webp" width="1920" height="1080" loading="lazy" alt="The van drives through pine forest with mountains behind."></a>
+  </section>
+
+  <section class="studio" id="studio">
+    <img src="img/key-art.webp" width="768" height="432" loading="lazy" alt="Fizz Runners key art: two runners in a red car race past a Run Away Concepts billboard with police behind them.">
+    <div>
+      <h2>The studio</h2>
+      <p>Run Away Concepts is a game studio building on Roblox. We're working on Fizz Runners now, and we have more games coming.</p>
+      <p>Found a bug, or have an idea that might get out of hand? Tell us in <a href="https://www.roblox.com/communities/1020614856/Run-Away-Concepts">our Roblox community</a>.</p>
+    </div>
+  </section>
+
+  <section class="follow" id="follow">
+    <h2>Follow us</h2>
+    <!-- Add each new social as another <li> here. -->
+    <ul>
+      <li><a href="https://www.roblox.com/communities/1020614856/Run-Away-Concepts"><strong>Roblox community</strong><span>Join and claim $2,000 of in-game cash in the Fizz Runners lobby</span></a></li>
+      <li><a href="https://www.roblox.com/games/140555898846536"><strong>Fizz Runners</strong><span>Favorite the game to find it again</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Run Away Concepts</p>
+  <p>Not affiliated with or endorsed by Roblox Corporation.</p>
+</footer>
+
+<dialog id="viewer" aria-label="Screenshot">
+  <img alt="">
+  <form method="dialog">
+    <button type="button" data-step="-1">Previous</button>
+    <button type="button" data-step="1">Next</button>
+    <button>Close</button>
+  </form>
+</dialog>
+<script src="site.js"></script>
+</body>
+</html>
